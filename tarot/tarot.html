@@ -73,15 +73,26 @@
         return null
     }
 
+    function acceptCardSelection(cardElement) {
+        let search = getSearchInput()
+        let relevantOption = getFirstRelevantOption(search, getCardsDatalist())
+        if (relevantOption != null) {
+            search.value = relevantOption
+        }
+        updateCard(cardElement, search.value)
+    }
+
     function search(cardElement) {
         // display the search modal, fill with current card if existing
         // let currentCard = cardElement.getAttribute("data-card-name")
-        let currentCard = cardElement.getElementsByClassName("cardName")[0].innerHTML
+        let currentCard = getCardElement(cardElement, "cardName").innerHTML
         // let searchModal = document.getElementsByClassName("search")[0]
         // let search = searchModal.getElementsByTagName("input")[0]
         let search = getSearchInput()
         if (currentCard != "") {
             search.value = currentCard
+        } else {
+            search.value = ""
         }
 
         getSearchModal().style.visibility = "visible"
@@ -93,20 +104,20 @@
         // let okButton = searchModal.getElementsByTagName("button")[0]
         search.onkeypress = (event) => {
             if (event.keyCode == 13) {
-                let relevantOption = getFirstRelevantOption(search, getCardsDatalist())
+                /*let relevantOption = getFirstRelevantOption(search, getCardsDatalist())
                 if (relevantOption != null) {
                     search.value = relevantOption
                 }
-                updateCard(cardElement, search.value)
+                updateCard(cardElement, search.value)*/
+                acceptCardSelection(cardElement)
             }
         }
         let okButton = getSearchButton()
         okButton.onclick = () => {
-            updateCard(cardElement, search.value)
+            //updateCard(cardElement, search.value)
+            acceptCardSelection(cardElement)
         }
         okButton.disabled = false
-
-        
     }
 
     function getCardData(cardName) {
@@ -123,9 +134,21 @@
         return null
     }
 
+    function getCardElement(cardElement, className, defaultTag = "p") {
+        let cardNameElements = cardElement.getElementsByClassName(className)
+        if (cardNameElements.length > 0) {
+            return cardNameElements[0]
+        } else {
+            let cardNameElement = document.createElement(defaultTag)
+            cardNameElement.classList.add(className)
+            cardElement.appendChild(cardNameElement)
+            return cardNameElement
+        }
+    }
+
     function updateCard(cardElement, cardName) {
-        let cardNameElement = cardElement.getElementsByClassName("cardName")[0]
-        let cardKeywordsElement = cardElement.getElementsByClassName("cardKeywords")[0]
+        let cardNameElement = getCardElement(cardElement, "cardName")
+        let cardKeywordsElement = getCardElement(cardElement, "cardKeywords")
         cardData = getCardData(cardName)
         if (cardData != null) {
             cardNameElement.innerHTML = cardData.name
@@ -147,20 +170,40 @@
         updateDatalist()
     })
       .catch(console.error);
+    
+    function applyActions() {
+        let cards = document.getElementsByClassName("card")
+        console.log(cards.length)
+        for (let card of Array.from(cards)) {
+            card.onclick = () => search(card)
+        }
+    }
+
+    window.addEventListener('load', function () {
+        applyActions()
+    })
+
 </script>
 <style>
     .card {
-        margin: 1em;
-        padding: 1em;
-        width: 200px;
-        height: 300px;
+        /*margin: 1em;*/
+        padding: 1vw;
+        width: 6vw;
+        height: 10vw;
         border: 1px solid black;
         border-radius: 30px;
         /*rotate: 30deg;*/
         display: inline-block;
     }
-    .card .cardName {
+    .card h1, .card p {
+        margin: .2em 0;
+    }
+    .card h1, .card .cardPosition {
+        font-size: 1em;
         font-weight: bold;
+    }
+    .card .cardName {
+        font-style: italic;
     }
     .search {
         visibility: hidden;
@@ -177,6 +220,9 @@
         margin: 15% auto;
         width: 80%;
     }
+    .spread div {
+        gap: 1vw;
+    }
 </style>
 </head>
 <body>
@@ -189,16 +235,50 @@
         </label>
     </p>
     <p class="spread">
-        <div class="card" data-card-name="The Fool" onclick="search(this)">
+        <div class="card" onclick="search(this)">
             <p class="cardPosition">Theme</p>
-            <p class="cardName"></p>
-            <p class="cardKeywords"></p>
         </div>
-        <div class="card" data-card-name="The Fool" onclick="search(this)">
+        <div class="card" onclick="search(this)">
             <p class="cardPosition">Advice</p>
-            <p class="cardName"></p>
-            <p class="cardKeywords"></p>
         </div>
+    </p>
+    <div class="spread">
+        <h1>Celtic Cross</h1>
+        <div style="display: flex; flex-direction: row;">
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <div class="card">
+                        <h1>Above</h1>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: row;">
+                    <div class="card">
+                        <h1>The Past</h1>
+                    </div>
+                    <div class="card">
+                        <h1>Querent</h1>
+                    </div>
+                    <div class="card">
+                        <h1>Challenge</h1>
+                    </div>
+                    <div class="card">
+                        <h1>The Future</h1>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <div class="card">
+                        <h1>Below</h1>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+                <div class="card"><h1>Outcome</h1></div>
+                <div class="card"><h1>Hopes and/or Fears</h1></div>
+                <div class="card"><h1>External Influences</h1></div>
+                <div class="card"><h1>Advice</h1></div>
+            </div>
+        </div>
+    </div>
     </p>
     <div class="search">
         <div class="search-content">
