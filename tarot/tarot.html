@@ -14,15 +14,28 @@
     }
 
     async function loadCards() {
-        let cardUrls = ["suites/major_arcana/0_the_fool.json", "suites/major_arcana/1_the_magician.json"]
+        //let cardUrls = ["suites/major_arcana/0_the_fool.json", "suites/major_arcana/1_the_magician.json"]
         // cards = [await loadCard(url) for url in cardUrls]
-        cards = await Promise.all(cardUrls.flatMap(async url => await loadCard(url)))
-        cards = cards.flatMap(card => card)
+        //cards = await Promise.all(cardUrls.flatMap(async url => await loadCard(url)))
+        //cards = cards.flatMap(card => card)
+        let cards = loadCard("tarot_keywords.json")
         return cards
     }
 
-    function updateDatalist(cards) {
-        let options = cards.map(card => card.name)
+    function updateDatalist() {
+        let reversedCheckbox = document.getElementById("reversedCheckbox")
+        let useReverseCards = reversedCheckbox.checked
+        //cards.map(suite => )
+        //let options = cards.map(card => card.name)
+        let options = Object.entries(allCardData)
+            .flatMap(([suiteName, cards]) => Object.entries(cards).map(([cardName, cardContents]) => {
+                if (useReverseCards == false) {
+                    if (cardName.includes("reversed")) {
+                        return null
+                    }
+                }
+                return cardName
+            }))
         let datalist = document.getElementById("cards")
         datalist.innerHTML = ""
         for (let cardName of options) {
@@ -32,16 +45,16 @@
         }
     }
 
+    function getSearchModal() {
+        return document.getElementsByClassName("search")[0]
+    }
+
     function getSearchInput() {
-        let searchModal = document.getElementsByClassName("search")[0]
-        let search = searchModal.getElementsByTagName("input")[0]
-        return search
+        return getSearchModal().getElementsByTagName("input")[0]
     }
 
     function getSearchButton() {
-        let searchModal = document.getElementsByClassName("search")[0]
-        let okButton = searchModal.getElementsByTagName("button")[0]
-        return okButton
+        return getSearchModal().getElementsByTagName("button")[0]
     }
 
     function search(cardElement) {
@@ -54,6 +67,9 @@
         if (currentCard != "") {
             search.value = currentCard
         }
+
+        getSearchModal().style.visibility = "visible"
+
         //searchModal.style.display = ""
         search.focus()
         search.select()
@@ -69,12 +85,19 @@
             updateCard(cardElement, search.value)
         }
         okButton.disabled = false
+
+        
     }
 
     function getCardData(cardName) {
-        for (let card of allCardData) {
-            if (card.name == cardName) {
-                return card
+        for (let [suite, cards] of Object.entries(allCardData)) {
+            for (let [name, cardData] of Object.entries(cards)) {
+                if (name == cardName) {
+                    return {
+                        "name": name,
+                        "keywords": cardData.keywords
+                    }
+                }
             }
         }
         return null
@@ -94,13 +117,14 @@
         let searchButton = getSearchButton()
         searchButton.onclick = null
         searchButton.disabled = true
+        getSearchModal().style.visibility = "hidden"
     }
 
     loadCards()
     .then(cards => {
-        console.log(cards)
-        updateDatalist(cards)
         allCardData = cards
+        console.log(cards)
+        updateDatalist()
     })
       .catch(console.error);
 </script>
@@ -113,21 +137,56 @@
         border: 1px solid black;
         border-radius: 30px;
         /*rotate: 30deg;*/
+        display: inline-block;
+    }
+    .card .cardName {
+        font-weight: bold;
+    }
+    .search {
+        visibility: hidden;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgb(100, 100, 100);
+        background-color: rgb(100, 100, 100, 0.4);
+    }
+    .search-content {
+        margin: 15% auto;
+        width: 80%;
     }
 </style>
 </head>
 <body>
     <h1>Tarot</h1>
-    <div class="card" data-card-name="The Fool" onclick="search(this)">
-        <p class="cardPosition">Theme</p>
-        <p class="cardName"></p>
-        <p class="cardKeywords"></p>
-    </div>
+    <p>
+        <label class="switch">
+            <input id="reversedCheckbox" type="checkbox" onchange="updateDatalist()">
+            <span class="slider"></span>
+            reversed
+        </label>
+    </p>
+    <p class="spread">
+        <div class="card" data-card-name="The Fool" onclick="search(this)">
+            <p class="cardPosition">Theme</p>
+            <p class="cardName"></p>
+            <p class="cardKeywords"></p>
+        </div>
+        <div class="card" data-card-name="The Fool" onclick="search(this)">
+            <p class="cardPosition">Advice</p>
+            <p class="cardName"></p>
+            <p class="cardKeywords"></p>
+        </div>
+    </p>
     <div class="search">
-        <input list="cards" name="myCard" />
-        <datalist id="cards">
-        </datalist>
-        <button disabled="true">OK</button>
+        <div class="search-content">
+            <input list="cards" name="myCard" />
+            <datalist id="cards">
+            </datalist>
+            <button disabled="true">OK</button>
+        </div>
     </div>
 </body>
 </html>
