@@ -29,20 +29,27 @@
         //let options = cards.map(card => card.name)
         let options = Object.entries(allCardData)
             .flatMap(([suiteName, cards]) => Object.entries(cards).map(([cardName, cardContents]) => {
-                if (useReverseCards == false) {
-                    if (cardName.includes("reversed")) {
-                        return null
-                    }
-                }
                 return cardName
             }))
-        let datalist = document.getElementById("cards")
+            .filter(cardName =>  {
+                if (useReverseCards == false) {
+                    if (cardName.includes("reversed")) {
+                        return false
+                    }
+                }
+                return true 
+            })
+        let datalist = getCardsDatalist()
         datalist.innerHTML = ""
         for (let cardName of options) {
             let option = document.createElement("option")
             option.setAttribute("value", cardName)
             datalist.appendChild(option)
         }
+    }
+
+    function getCardsDatalist() {
+        return document.getElementById("cards")
     }
 
     function getSearchModal() {
@@ -55,6 +62,15 @@
 
     function getSearchButton() {
         return getSearchModal().getElementsByTagName("button")[0]
+    }
+
+    function getFirstRelevantOption(input, datalist) {
+        relevantOptions = Array.from(datalist.getElementsByTagName("option")).map(op => op.value)
+            .filter(option => option.toLowerCase().includes(input.value.toLowerCase()))
+        if (relevantOptions.length > 0) {
+            return relevantOptions.shift()
+        }
+        return null
     }
 
     function search(cardElement) {
@@ -77,6 +93,10 @@
         // let okButton = searchModal.getElementsByTagName("button")[0]
         search.onkeypress = (event) => {
             if (event.keyCode == 13) {
+                let relevantOption = getFirstRelevantOption(search, getCardsDatalist())
+                if (relevantOption != null) {
+                    search.value = relevantOption
+                }
                 updateCard(cardElement, search.value)
             }
         }
