@@ -18,3 +18,9 @@ How to delete the git history to keep the repository size down. Maybe make a loc
 - delete the branch: `git branch -D master`
 - rename the current branch to master: `git branch -m master`
 - finally, force update your repository: `git push -f origin master`
+
+## Run a test server
+
+```
+python3 -m http.server
+```

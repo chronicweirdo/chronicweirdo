@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>tarot</title>
+<script>
+    let allCardData = []
+
+    async function loadCard(url) {
+        const response = await fetch(url)
+        if (!response.ok) {
+            throw new Error(`Request failed: ${response.status}`);
+        }
+        return response.json();
+    }
+
+    async function loadCards() {
+        let cardUrls = ["suites/major_arcana/0_the_fool.json", "suites/major_arcana/1_the_magician.json"]
+        // cards = [await loadCard(url) for url in cardUrls]
+        cards = await Promise.all(cardUrls.flatMap(async url => await loadCard(url)))
+        cards = cards.flatMap(card => card)
+        return cards
+    }
+
+    function updateDatalist(cards) {
+        let options = cards.map(card => card.name)
+        let datalist = document.getElementById("cards")
+        datalist.innerHTML = ""
+        for (let cardName of options) {
+            let option = document.createElement("option")
+            option.setAttribute("value", cardName)
+            datalist.appendChild(option)
+        }
+    }
+
+    function getSearchInput() {
+        let searchModal = document.getElementsByClassName("search")[0]
+        let search = searchModal.getElementsByTagName("input")[0]
+        return search
+    }
+
+    function getSearchButton() {
+        let searchModal = document.getElementsByClassName("search")[0]
+        let okButton = searchModal.getElementsByTagName("button")[0]
+        return okButton
+    }
+
+    function search(cardElement) {
+        // display the search modal, fill with current card if existing
+        // let currentCard = cardElement.getAttribute("data-card-name")
+        let currentCard = cardElement.getElementsByClassName("cardName")[0].innerHTML
+        // let searchModal = document.getElementsByClassName("search")[0]
+        // let search = searchModal.getElementsByTagName("input")[0]
+        let search = getSearchInput()
+        if (currentCard != "") {
+            search.value = currentCard
+        }
+        //searchModal.style.display = ""
+        search.focus()
+        search.select()
+
+        // let okButton = searchModal.getElementsByTagName("button")[0]
+        search.onkeypress = (event) => {
+            if (event.keyCode == 13) {
+                updateCard(cardElement, search.value)
+            }
+        }
+        let okButton = getSearchButton()
+        okButton.onclick = () => {
+            updateCard(cardElement, search.value)
+        }
+        okButton.disabled = false
+    }
+
+    function getCardData(cardName) {
+        for (let card of allCardData) {
+            if (card.name == cardName) {
+                return card
+            }
+        }
+        return null
+    }
+
+    function updateCard(cardElement, cardName) {
+        let cardNameElement = cardElement.getElementsByClassName("cardName")[0]
+        let cardKeywordsElement = cardElement.getElementsByClassName("cardKeywords")[0]
+        cardData = getCardData(cardName)
+        if (cardData != null) {
+            cardNameElement.innerHTML = cardData.name
+            cardKeywordsElement.innerHTML = cardData.keywords.join(", ")
+        }
+        // remove events
+        let search = getSearchInput()
+        search.onkeypress = null
+        let searchButton = getSearchButton()
+        searchButton.onclick = null
+        searchButton.disabled = true
+    }
+
+    loadCards()
+    .then(cards => {
+        console.log(cards)
+        updateDatalist(cards)
+        allCardData = cards
+    })
+      .catch(console.error);
+</script>
+<style>
+    .card {
+        margin: 1em;
+        padding: 1em;
+        width: 200px;
+        height: 300px;
+        border: 1px solid black;
+        border-radius: 30px;
+        /*rotate: 30deg;*/
+    }
+</style>
+</head>
+<body>
+    <h1>Tarot</h1>
+    <div class="card" data-card-name="The Fool" onclick="search(this)">
+        <p class="cardPosition">Theme</p>
+        <p class="cardName"></p>
+        <p class="cardKeywords"></p>
+    </div>
+    <div class="search">
+        <input list="cards" name="myCard" />
+        <datalist id="cards">
+        </datalist>
+        <button disabled="true">OK</button>
+    </div>
+</body>
+</html>
