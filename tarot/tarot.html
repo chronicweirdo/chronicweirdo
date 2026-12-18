@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/>
 <title>tarot</title>
 <script>
     let allCardData = []
@@ -65,10 +67,12 @@
     }
 
     function getFirstRelevantOption(input, datalist) {
-        relevantOptions = Array.from(datalist.getElementsByTagName("option")).map(op => op.value)
-            .filter(option => option.toLowerCase().includes(input.value.toLowerCase()))
-        if (relevantOptions.length > 0) {
-            return relevantOptions.shift()
+        if (input.value.length > 0) {
+            relevantOptions = Array.from(datalist.getElementsByTagName("option")).map(op => op.value)
+                .filter(option => option.toLowerCase().includes(input.value.toLowerCase()))
+            if (relevantOptions.length > 0) {
+                return relevantOptions.shift()
+            }
         }
         return null
     }
@@ -185,15 +189,24 @@
 
 </script>
 <style>
+    body {
+        font-size: 1em;
+    }
     .card {
         /*margin: 1em;*/
-        padding: 1vw;
-        width: 6vw;
-        height: 10vw;
+        padding: .5em;
+        /*width: 15vw;*/
+        width: 80px;
+        /*height: 20vw;*/
+        /*height: 20vh;*/
+        height: 160px;
         border: 1px solid black;
-        border-radius: 30px;
+        /*border-radius: 3vw;*/
+        border-radius: 20px;
         /*rotate: 30deg;*/
         display: inline-block;
+        /*font-size: 1.5vw;*/
+        overflow: hidden;
     }
     .card h1, .card p {
         margin: .2em 0;
@@ -201,6 +214,7 @@
     .card h1, .card .cardPosition {
         font-size: 1em;
         font-weight: bold;
+        /*text-align: center;*/
     }
     .card .cardName {
         font-style: italic;
@@ -211,14 +225,25 @@
         z-index: 1;
         left: 0;
         top: 0;
-        width: 100%;
-        height: 100%;
+        width: 100vw;
+        height: 100vh;
         background-color: rgb(100, 100, 100);
         background-color: rgb(100, 100, 100, 0.4);
     }
     .search-content {
         margin: 15% auto;
-        width: 80%;
+        width: 50%;
+        display: flex;
+        gap: 1%;
+    }
+    .search-content input {
+        font-size: 3em;
+    }
+    .search-content .search-field {
+        width: 85%;
+    }
+    .search-content .search-button {
+        width: 12%;
     }
     .spread div {
         gap: 1vw;
@@ -226,6 +251,14 @@
 </style>
 </head>
 <body>
+    <div class="search">
+        <div class="search-content">
+            <input list="cards" name="myCard" class="search-field"/>
+            <datalist id="cards">
+            </datalist>
+            <button disabled="true" class="search-button">OK</button>
+        </div>
+    </div>
     <h1>Tarot</h1>
     <p>
         <label class="switch">
@@ -280,13 +313,6 @@
         </div>
     </div>
     </p>
-    <div class="search">
-        <div class="search-content">
-            <input list="cards" name="myCard" />
-            <datalist id="cards">
-            </datalist>
-            <button disabled="true">OK</button>
-        </div>
-    </div>
+    
 </body>
 </html>
