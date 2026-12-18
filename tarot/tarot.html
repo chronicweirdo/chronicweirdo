@@ -183,8 +183,45 @@
         }
     }
 
+    function getSpreadName(spreadElement) {
+        return spreadElement.getElementsByTagName("h1")[0].innerHTML
+    }
+
+    function findAvailableSpreads() {
+        let spreadDivs = document.getElementsByClassName("spread")
+        let spreadNames = Array.from(spreadDivs).map(spreadDiv => getSpreadName(spreadDiv))
+        return spreadNames
+    }
+
+    function populateSpreadDropdown() {
+        let spreadsDropdown = document.getElementById("currentSpread")
+        let spreadNames = findAvailableSpreads()
+        for (let name of spreadNames) {
+            let option = document.createElement("option")
+            option.setAttribute("value", name)
+            option.innerHTML = name
+            spreadsDropdown.appendChild(option)
+        }
+    }
+
+    function updateSpreadVisibility() {
+        let spreadsDropdown = document.getElementById("currentSpread")
+        let currentSpread = spreadsDropdown.value
+        let spreadDivs = document.getElementsByClassName("spread")
+        for (let spread of Array.from(spreadDivs)) {
+            let name = getSpreadName(spread)
+            if (currentSpread == name) {
+                spread.style.display = "block"
+            } else {
+                spread.style.display = "none"
+            }
+        }
+    }
+
     window.addEventListener('load', function () {
         applyActions()
+        populateSpreadDropdown()
+        updateSpreadVisibility()
     })
 
 </script>
@@ -196,10 +233,10 @@
         /*margin: 1em;*/
         padding: .5em;
         /*width: 15vw;*/
-        width: 80px;
+        width: 120px;
         /*height: 20vw;*/
         /*height: 20vh;*/
-        height: 160px;
+        height: 200px;
         border: 1px solid black;
         /*border-radius: 3vw;*/
         border-radius: 20px;
@@ -248,6 +285,9 @@
     .spread div {
         gap: 1vw;
     }
+    .spread > h1 {
+        display: none;
+    }
 </style>
 </head>
 <body>
@@ -259,22 +299,116 @@
             <button disabled="true" class="search-button">OK</button>
         </div>
     </div>
-    <h1>Tarot</h1>
     <p>
         <label class="switch">
             <input id="reversedCheckbox" type="checkbox" onchange="updateDatalist()">
             <span class="slider"></span>
             reversed
         </label>
+        <label>
+            Spread:
+            <select name="spread" id="currentSpread" onchange="updateSpreadVisibility()">
+            </select>
+        </label>
     </p>
-    <p class="spread">
-        <div class="card" onclick="search(this)">
-            <p class="cardPosition">Theme</p>
+    <div class="spread">
+        <h1>Yes/No</h1>
+        <div style="display: flex; flex-direction: row;">
+            <div class="card"><h1>Yes</h1></div>
+            <div class="card"><h1>No</h1></div>
         </div>
-        <div class="card" onclick="search(this)">
-            <p class="cardPosition">Advice</p>
+    </div>
+    <div class="spread">
+        <h1>Past, Present, Future</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Past</h1></div>
+            <div class="card"><h1>Present</h1></div>
+            <div class="card"><h1>Future</h1></div>
         </div>
-    </p>
+    </div>
+    <div class="spread">
+        <h1>Coming, Staying, Leaving</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Coming</h1></div>
+            <div class="card"><h1>Staying</h1></div>
+            <div class="card"><h1>Leaving</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Embrace, Accept, Let Go</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Embrace</h1></div>
+            <div class="card"><h1>Accept</h1></div>
+            <div class="card"><h1>Let Go</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Mind, Body, Spirit</h1>
+        <div style="display: flex; flex-direction: column">
+            <div class="card"><h1>Spirit</h1></div>
+            <div class="card"><h1>Mind</h1></div>
+            <div class="card"><h1>Body</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Theme, Beneath, Advice</h1>
+        <div style="display: flex; flex-direction: row;">
+            <div style="display: flex; flex-direction: column;">
+                <div class="card"><h1>Theme</h1></div>
+                <div class="card"><h1>Beneath</h1></div>
+            </div>
+            <div class="card"><h1>Advice</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Five Card Spread</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Preconcieved Idead</h1></div>
+            <div class="card"><h1>The Present</h1></div>
+            <div class="card"><h1>The Unexpected</h1></div>
+            <div class="card"><h1>The Near Future</h1></div>
+            <div class="card"><h1>The Distant Future</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Seven Day Spread</h1>
+        <div style="display: flex; flex-direction: row">
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Today</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Tomorrow</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 3</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 4</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 5</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 6</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 7</h1></div>
+                <div class="card"><h1>Overall Week</h1></div>
+            </div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Tarot Spread for Guidance</h1>
+        <div style="display: inline-flex; flex-direction: column;">
+            <div style="display: flex; flex-shrink: row;">
+                <div class="card"><h1>What's Hindering</h1></div>
+                <div class="card"><h1>What's Helping</h1></div>
+            </div>
+            <div style="display: flex; flex-shrink: row; justify-content: center;">
+                <div class="card"><h1>The Situation</h1></div>
+            </div>
+        </div>
+    </div>
     <div class="spread">
         <h1>Celtic Cross</h1>
         <div style="display: flex; flex-direction: row;">
