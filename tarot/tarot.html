@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8"/>
+<title>tarot</title>
+<script>
+    let allCardData = []
+
+    async function loadCard(url) {
+        const response = await fetch(url)
+        if (!response.ok) {
+            throw new Error(`Request failed: ${response.status}`);
+        }
+        return response.json();
+    }
+
+    async function loadCards() {
+        //let cardUrls = ["suites/major_arcana/0_the_fool.json", "suites/major_arcana/1_the_magician.json"]
+        // cards = [await loadCard(url) for url in cardUrls]
+        //cards = await Promise.all(cardUrls.flatMap(async url => await loadCard(url)))
+        //cards = cards.flatMap(card => card)
+        let cards = loadCard("tarot_keywords.json")
+        return cards
+    }
+
+    function updateDatalist() {
+        let reversedCheckbox = document.getElementById("reversedCheckbox")
+        let useReverseCards = reversedCheckbox.checked
+        localStorage.setItem("reversed", useReverseCards == true)
+        //cards.map(suite => )
+        //let options = cards.map(card => card.name)
+        let options = Object.entries(allCardData)
+            .flatMap(([suiteName, cards]) => Object.entries(cards).map(([cardName, cardContents]) => {
+                return cardName
+            }))
+            .filter(cardName =>  {
+                if (useReverseCards == false) {
+                    if (cardName.includes("reversed")) {
+                        return false
+                    }
+                }
+                return true 
+            })
+        let datalist = getCardsDatalist()
+        datalist.innerHTML = ""
+        for (let cardName of options) {
+            let option = document.createElement("option")
+            option.setAttribute("value", cardName)
+            datalist.appendChild(option)
+        }
+    }
+
+    function getCardsDatalist() {
+        return document.getElementById("cards")
+    }
+
+    function getSearchModal() {
+        return document.getElementsByClassName("search")[0]
+    }
+
+    function getSearchInput() {
+        return getSearchModal().getElementsByTagName("input")[0]
+    }
+
+    function getSearchButton() {
+        return getSearchModal().getElementsByTagName("button")[0]
+    }
+
+    function getFirstRelevantOption(input, datalist) {
+        if (input.value.length > 0) {
+            relevantOptions = Array.from(datalist.getElementsByTagName("option")).map(op => op.value)
+                .filter(option => option.toLowerCase().includes(input.value.toLowerCase()))
+            if (relevantOptions.length > 0) {
+                return relevantOptions.shift()
+            }
+        }
+        return null
+    }
+
+    function acceptCardSelection(cardElement) {
+        let search = getSearchInput()
+        let relevantOption = getFirstRelevantOption(search, getCardsDatalist())
+        if (relevantOption != null) {
+            search.value = relevantOption
+        }
+        updateCard(cardElement, search.value)
+    }
+
+    function search(cardElement) {
+        // display the search modal, fill with current card if existing
+        // let currentCard = cardElement.getAttribute("data-card-name")
+        let currentCard = getCardElement(cardElement, "cardName").innerHTML
+        // let searchModal = document.getElementsByClassName("search")[0]
+        // let search = searchModal.getElementsByTagName("input")[0]
+        let search = getSearchInput()
+        if (currentCard != "") {
+            search.value = currentCard
+        } else {
+            search.value = ""
+        }
+
+        getSearchModal().style.visibility = "visible"
+
+        //searchModal.style.display = ""
+        search.focus()
+        search.select()
+
+        // let okButton = searchModal.getElementsByTagName("button")[0]
+        search.onkeypress = (event) => {
+            if (event.keyCode == 13) {
+                /*let relevantOption = getFirstRelevantOption(search, getCardsDatalist())
+                if (relevantOption != null) {
+                    search.value = relevantOption
+                }
+                updateCard(cardElement, search.value)*/
+                acceptCardSelection(cardElement)
+            }
+        }
+        let okButton = getSearchButton()
+        okButton.onclick = () => {
+            //updateCard(cardElement, search.value)
+            acceptCardSelection(cardElement)
+        }
+        okButton.disabled = false
+    }
+
+    function suiteStringToSimpleName(suiteString) {
+        switch (suiteString) {
+            case "Major Arcana":
+                return "major"
+            case "Minor Arcana - Cups":
+                return "cups"
+            case "Minor Arcana - Swords":
+                return "swords"
+            case "Minor Arcana - Pentacles":
+                return "pentacles"
+            case "Minor Arcana - Wands":
+                return "wands"
+            default:
+                return null
+        }
+    }
+
+    function getCardData(cardName) {
+        for (let [suite, cards] of Object.entries(allCardData)) {
+            for (let [name, cardData] of Object.entries(cards)) {
+                if (name == cardName) {
+                    return {
+                        "name": name,
+                        "keywords": cardData.keywords,
+                        "suite": suiteStringToSimpleName(suite)
+                    }
+                }
+            }
+        }
+        return null
+    }
+
+    function getCardElement(cardElement, className, defaultTag = "p") {
+        let cardNameElements = cardElement.getElementsByClassName(className)
+        if (cardNameElements.length > 0) {
+            return cardNameElements[0]
+        } else {
+            let cardNameElement = document.createElement(defaultTag)
+            cardNameElement.classList.add(className)
+            cardElement.appendChild(cardNameElement)
+            return cardNameElement
+        }
+    }
+
+    function updateCard(cardElement, cardName) {
+        let cardNameElement = getCardElement(cardElement, "cardName")
+        let cardKeywordsElement = getCardElement(cardElement, "cardKeywords")
+        cardData = getCardData(cardName)
+        if (cardData != null) {
+            cardNameElement.innerHTML = cardData.name
+            cardKeywordsElement.innerHTML = cardData.keywords.join(", ")
+            if (cardData.suite != null) {
+                cardElement.classList = "card " + cardData.suite
+            } else {
+                cardElement.classList = 'card'
+            }
+        } else {
+            cardNameElement.innerHTML = ""
+            cardKeywordsElement.innerHTML = ""
+            cardElement.classList = 'card'
+        }
+        // remove events
+        let search = getSearchInput()
+        search.onkeypress = null
+        let searchButton = getSearchButton()
+        searchButton.onclick = null
+        searchButton.disabled = true
+        getSearchModal().style.visibility = "hidden"
+    }
+
+    
+    
+    function applyActions() {
+        let cards = document.getElementsByClassName("card")
+        console.log(cards.length)
+        for (let card of Array.from(cards)) {
+            card.onclick = () => search(card)
+        }
+    }
+
+    function getSpreadName(spreadElement) {
+        return spreadElement.getElementsByTagName("h1")[0].innerHTML
+    }
+
+    function findAvailableSpreads() {
+        let spreadDivs = document.getElementsByClassName("spread")
+        let spreadNames = Array.from(spreadDivs).map(spreadDiv => getSpreadName(spreadDiv))
+        return spreadNames
+    }
+
+    function populateSpreadDropdown() {
+        let spreadsDropdown = document.getElementById("currentSpread")
+        let spreadNames = findAvailableSpreads()
+        for (let name of spreadNames) {
+            let option = document.createElement("option")
+            option.setAttribute("value", name)
+            option.innerHTML = name
+            spreadsDropdown.appendChild(option)
+        }
+    }
+
+    function updateSpreadVisibility() {
+        let spreadsDropdown = document.getElementById("currentSpread")
+        let currentSpread = spreadsDropdown.value
+        localStorage.setItem("spread", currentSpread)
+        let spreadDivs = document.getElementsByClassName("spread")
+        for (let spread of Array.from(spreadDivs)) {
+            let name = getSpreadName(spread)
+            if (currentSpread == name) {
+                spread.style.display = "block"
+            } else {
+                spread.style.display = "none"
+            }
+        }
+    }
+
+    function restoreSelectedSpread() {
+        let currentSpread = localStorage.getItem("spread")
+        if (currentSpread != null) {
+            let spreadsDropdown = document.getElementById("currentSpread")
+            spreadsDropdown.value = currentSpread
+        }
+    }
+
+    function restoreReversedSelection() {
+        let useReversed = localStorage.getItem("reversed")
+        if (useReversed != null) {
+            let reversedCheckbox = document.getElementById("reversedCheckbox")
+            if (useReversed == 'true') {
+                reversedCheckbox.checked = true
+            } else {
+                reversedCheckbox.checked = false
+            }
+        }
+    }
+
+    window.addEventListener('load', function () {
+        restoreReversedSelection()
+        loadCards()
+            .then(cards => {
+                allCardData = cards
+                console.log(cards)
+                updateDatalist()
+            })
+            .catch(console.error);
+        applyActions()
+        populateSpreadDropdown()
+        restoreSelectedSpread()
+        updateSpreadVisibility()
+    })
+
+</script>
+<style>
+    :root {
+        --foreground-color: #000000;
+        --background-color: #ffffff;
+        --border-color: black;
+        --major: rgb(218, 100, 218);
+        --cups: rgb(127, 183, 255);
+        --swords: rgb(255, 255, 101);
+        --wands: rgb(253, 69, 69);
+        --pentacles: rgb(115, 220, 115);
+    }
+    @media (prefers-color-scheme: light) {
+        :root {
+            --foreground-color: #000000;
+            --background-color: #ffffff;
+            --border-color: #000000;
+            --major: rgb(218, 100, 218);
+            --cups: rgb(127, 183, 255);
+            --swords: rgb(255, 255, 101);
+            --wands: rgb(253, 69, 69);
+            --pentacles: rgb(115, 220, 115);
+        }
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --foreground-color: #ffffff;
+            --background-color: #000000;
+            --border-color: #8c8c8c;
+            --major: rgb(136, 21, 136);
+            --cups: rgb(9, 82, 177);
+            --swords: rgb(166, 166, 34);
+            --wands: rgb(182, 36, 36);
+            --pentacles: rgb(80, 153, 80);
+        }
+    }
+    body {
+        font-size: 1em;
+        background-color: var(--background-color, #ffffff);
+        color: var(--foreground-color, #000000);
+    }
+    .card {
+        padding: .5em;
+        width: 120px;
+        height: 200px;
+        border: 1px solid var(--border-color, #000000);
+        border-radius: 20px;
+        display: inline-block;
+        overflow: hidden;
+        background-color: var(--background-color, #ffffff);
+    }
+    .card.major {
+        background-color: var(--major, rgb(218, 100, 218));
+    }
+    .card.cups {
+        background-color: var(--cups, rgb(127, 183, 255));
+    }
+    .card.pentacles {
+        background-color: var(--pentacles, rgb(115, 220, 115));
+    }
+    .card.wands {
+        background-color: var(--wands, rgb(253, 69, 69));
+    }
+    .card.swords {
+        background-color: var(--swords, rgb(255, 255, 101));
+    }
+    .card h1, .card p {
+        margin: .2em 0;
+    }
+    .card h1, .card .cardPosition {
+        font-size: 1em;
+        font-weight: bold;
+        /*text-align: center;*/
+    }
+    .card .cardName {
+        font-style: italic;
+    }
+    .search {
+        visibility: hidden;
+        position: fixed;
+        z-index: 1;
+        left: 0;
+        top: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgb(100, 100, 100);
+        background-color: rgb(100, 100, 100, 0.4);
+    }
+    .search-content {
+        margin: 15% auto;
+        width: 50%;
+        display: flex;
+        gap: 1%;
+    }
+    .search-content input {
+        font-size: 3em;
+    }
+    .search-content .search-field {
+        width: 85%;
+    }
+    .search-content .search-button {
+        width: 12%;
+    }
+    .spread div {
+        gap: 1vw;
+    }
+    .spread > h1 {
+        display: none;
+    }
+</style>
+</head>
+<body>
+    <div class="search">
+        <div class="search-content">
+            <input list="cards" name="myCard" class="search-field"/>
+            <datalist id="cards">
+            </datalist>
+            <button disabled="true" class="search-button">OK</button>
+        </div>
+    </div>
+    <p style="display: flex; flex-direction: row; gap: 1em;">
+        <label class="switch">
+            <input id="reversedCheckbox" type="checkbox" onchange="updateDatalist()">
+            <span class="slider"></span>
+            reversed
+        </label>
+        <label>
+            Spread:
+            <select name="spread" id="currentSpread" onchange="updateSpreadVisibility()">
+            </select>
+        </label>
+    </p>
+    <div class="spread">
+        <h1>Yes/No</h1>
+        <div style="display: flex; flex-direction: row;">
+            <div class="card"><h1>Yes</h1></div>
+            <div class="card"><h1>No</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Past, Present, Future</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Past</h1></div>
+            <div class="card"><h1>Present</h1></div>
+            <div class="card"><h1>Future</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Coming, Staying, Leaving</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Coming</h1></div>
+            <div class="card"><h1>Staying</h1></div>
+            <div class="card"><h1>Leaving</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Embrace, Accept, Let Go</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Embrace</h1></div>
+            <div class="card"><h1>Accept</h1></div>
+            <div class="card"><h1>Let Go</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Mind, Body, Spirit</h1>
+        <div style="display: flex; flex-direction: column">
+            <div class="card"><h1>Spirit</h1></div>
+            <div class="card"><h1>Mind</h1></div>
+            <div class="card"><h1>Body</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Theme, Beneath, Advice</h1>
+        <div style="display: flex; flex-direction: row;">
+            <div style="display: flex; flex-direction: column;">
+                <div class="card"><h1>Theme</h1></div>
+                <div class="card"><h1>Beneath</h1></div>
+            </div>
+            <div class="card"><h1>Advice</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Five Card Spread</h1>
+        <div style="display: flex; flex-direction: row">
+            <div class="card"><h1>Preconcieved Idead</h1></div>
+            <div class="card"><h1>The Present</h1></div>
+            <div class="card"><h1>The Unexpected</h1></div>
+            <div class="card"><h1>The Near Future</h1></div>
+            <div class="card"><h1>The Distant Future</h1></div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Seven Day Spread</h1>
+        <div style="display: flex; flex-direction: row">
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Today</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Tomorrow</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 3</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 4</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 5</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 6</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column">
+                <div class="card"><h1>Day 7</h1></div>
+                <div class="card"><h1>Overall Week</h1></div>
+            </div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Tarot Spread for Guidance</h1>
+        <div style="display: inline-flex; flex-direction: column;">
+            <div style="display: flex; flex-shrink: row;">
+                <div class="card"><h1>What's Hindering</h1></div>
+                <div class="card"><h1>What's Helping</h1></div>
+            </div>
+            <div style="display: flex; flex-shrink: row; justify-content: center;">
+                <div class="card"><h1>The Situation</h1></div>
+            </div>
+        </div>
+    </div>
+    <div class="spread">
+        <h1>Celtic Cross</h1>
+        <div style="display: flex; flex-direction: row;">
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <div class="card">
+                        <h1>5 Above</h1>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: row;">
+                    <div class="card">
+                        <h1>3 The Past</h1>
+                    </div>
+                    <div class="card">
+                        <h1>1 Querent</h1>
+                    </div>
+                    <div class="card" style="rotate: 10deg; margin: 0 1em;">
+                        <h1>2 Challenge</h1>
+                    </div>
+                    <div class="card">
+                        <h1>4 The Future</h1>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: row; justify-content: center;">
+                    <div class="card">
+                        <h1>6 Below</h1>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+                <div class="card"><h1>8 External Influences</h1></div>
+                <div class="card"><h1>7 Advice</h1></div>
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: center;">
+                <div class="card"><h1>10 Outcome</h1></div>
+                <div class="card"><h1>9 Hopes and/or Fears</h1></div>
+            </div>
+        </div>
+    </div>
+    </p>
+    
+</body>
+</html>

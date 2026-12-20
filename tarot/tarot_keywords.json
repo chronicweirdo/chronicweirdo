@@ -1,0 +1,1398 @@
+{
+    "Major Arcana": {
+        "The Fool": {
+            "index": 0,
+            "keywords": [
+                "beginnings",
+                "innocence",
+                "spontaneity",
+                "a free spirit"
+            ]
+        },
+        "The Fool reversed": {
+            "index": 0,
+            "keywords": [
+                "holding back",
+                "recklessness",
+                "risk-taking"
+            ]
+        },
+        "The Magician": {
+            "index": 1,
+            "keywords": [
+                "manifestation",
+                "resourcefulness",
+                "power",
+                "inspired action"
+            ]
+        },
+        "The Magician reversed": {
+            "index": 1,
+            "keywords": [
+                "manipulation",
+                "poor planning",
+                "untapped talents"
+            ]
+        },
+        "The High Priestess": {
+            "index": 2,
+            "keywords": [
+                "intuition",
+                "sacred knowledge",
+                "divine feminine",
+                "the subconscious mind"
+            ]
+        },
+        "The High Priestess reversed": {
+            "index": 2,
+            "keywords": [
+                "secrets",
+                "disconnected from intuition",
+                "withdrawal and silence"
+            ]
+        },
+        "The Empress": {
+            "index": 3,
+            "keywords": [
+                "femininity",
+                "beauty",
+                "nature",
+                "nurturing",
+                "abundance"
+            ]
+        },
+        "The Empress reversed": {
+            "index": 3,
+            "keywords": [
+                "creative block",
+                "dependence on others"
+            ]
+        },
+        "The Emperor": {
+            "index": 4,
+            "keywords": [
+                "authority",
+                "establishment",
+                "structure",
+                "a father figure"
+            ]
+        },
+        "The Emperor reversed": {
+            "index": 4,
+            "keywords": [
+                "domination",
+                "excessive control",
+                "lack of discipline",
+                "inflexibility"
+            ]
+        },
+        "The Hierophant": {
+            "index": 5,
+            "keywords": [
+                "spiritual wisdom",
+                "religious beliefs",
+                "conformity",
+                "tradition",
+                "institutions"
+            ]
+        },
+        "The Hierophant reversed": {
+            "index": 5,
+            "keywords": [
+                "personal beliefs",
+                "freedom",
+                "challenging the status quo"
+            ]
+        },
+        "The Lovers": {
+            "index": 6,
+            "keywords": [
+                "love",
+                "harmony",
+                "relationships",
+                "values alignment",
+                "choices"
+            ]
+        },
+        "The Lovers reversed": {
+            "index": 6,
+            "keywords": [
+                "self-love",
+                "disharmony",
+                "imbalance",
+                "misalignment of values"
+            ]
+        },
+        "The Chariot": {
+            "index": 7,
+            "keywords": [
+                "control",
+                "willpower",
+                "success",
+                "action",
+                "determination"
+            ]
+        },
+        "The Chariot reversed": {
+            "index": 7,
+            "keywords": [
+                "self-discipline",
+                "opposition",
+                "lack of direction"
+            ]
+        },
+        "Strength": {
+            "index": 8,
+            "keywords": [
+                "strength",
+                "courage",
+                "persuasion",
+                "influence",
+                "compassion"
+            ]
+        },
+        "Strength reversed": {
+            "index": 8,
+            "keywords": [
+                "inner strength",
+                "self-doubt",
+                "low energy",
+                "raw emotion"
+            ]
+        },
+        "The Hermit": {
+            "index": 9,
+            "keywords": [
+                "soul-searching",
+                "introspection",
+                "being alone",
+                "inner guidance"
+            ]
+        },
+        "The Hermit reversed": {
+            "index": 9,
+            "keywords": [
+                "isolation",
+                "loneliness",
+                "withdrawal"
+            ]
+        },
+        "Wheel of Fortune": {
+            "index": 10,
+            "keywords": [
+                "good luck",
+                "karma",
+                "life cycles",
+                "destiny",
+                "a turning point"
+            ]
+        },
+        "Wheel of Fortune reversed": {
+            "index": 10,
+            "keywords": [
+                "bad luck",
+                "resistance to change",
+                "breaking cycles"
+            ]
+        },
+        "Justice": {
+            "index": 11,
+            "keywords": [
+                "justice",
+                "fairness",
+                "truth",
+                "cause and effect",
+                "law"
+            ]
+        },
+        "Justice reversed": {
+            "index": 11,
+            "keywords": [
+                "unfairness",
+                "lack of accountability",
+                "dishonesty"
+            ]
+        },
+        "The Hanged Man": {
+            "index": 12,
+            "keywords": [
+                "pause",
+                "surrender",
+                "letting go",
+                "new perspectives"
+            ]
+        },
+        "The Hanged Man reversed": {
+            "index": 12,
+            "keywords": [
+                "delays",
+                "resistance",
+                "stalling",
+                "indecision"
+            ]
+        },
+        "Death": {
+            "index": 13,
+            "keywords": [
+                "endings",
+                "change",
+                "transformation",
+                "transition"
+            ]
+        },
+        "Death reversed": {
+            "index": 13,
+            "keywords": [
+                "resistance to change",
+                "personal transformation",
+                "inner purging"
+            ]
+        },
+        "Temperance": {
+            "index": 14,
+            "keywords": [
+                "balance",
+                "moderation",
+                "patience",
+                "purpose"
+            ]
+        },
+        "Temperance reversed": {
+            "index": 14,
+            "keywords": [
+                "imbalance",
+                "excess",
+                "self-healing",
+                "re-alignment"
+            ]
+        },
+        "The Devil": {
+            "index": 15,
+            "keywords": [
+                "shadow self",
+                "attachment",
+                "addiction",
+                "restriction",
+                "sexuality"
+            ]
+        },
+        "The Devil reversed": {
+            "index": 15,
+            "keywords": [
+                "releasing limiting beliefs",
+                "exploring dark thoughts",
+                "detachment"
+            ]
+        },
+        "The Tower": {
+            "index": 16,
+            "keywords": [
+                "sudden change",
+                "upheaval",
+                "chaos",
+                "revelation",
+                "awakening"
+            ]
+        },
+        "The Tower reversed": {
+            "index": 16,
+            "keywords": [
+                "personal transformation",
+                "fear of change",
+                "averting disaster"
+            ]
+        },
+        "The Star": {
+            "index": 17,
+            "keywords": [
+                "hope",
+                "faith",
+                "purpose",
+                "renewal",
+                "spirituality"
+            ]
+        },
+        "The Star reversed": {
+            "index": 17,
+            "keywords": [
+                "lack of faith",
+                "despair",
+                "self-trust",
+                "disconnection"
+            ]
+        },
+        "The Moon": {
+            "index": 18,
+            "keywords": [
+                "illusion",
+                "fear",
+                "anxiety",
+                "subconscious",
+                "intuition"
+            ]
+        },
+        "The Moon reversed": {
+            "index": 18,
+            "keywords": [
+                "release of fear",
+                "repressed emotion",
+                "inner confusion"
+            ]
+        },
+        "The Sun": {
+            "index": 19,
+            "keywords": [
+                "positivity",
+                "fun",
+                "warmth",
+                "success",
+                "vitality"
+            ]
+        },
+        "The Sun reversed": {
+            "index": 19,
+            "keywords": [
+                "inner child",
+                "feeling down",
+                "overly optimistic"
+            ]
+        },
+        "Judgement": {
+            "index": 20,
+            "keywords": [
+                "judgement",
+                "rebirth",
+                "inner calling",
+                "absolution"
+            ]
+        },
+        "Judgement reversed": {
+            "index": 20,
+            "keywords": [
+                "self-doubt",
+                "inner critic",
+                "ignoring the call"
+            ]
+        },
+        "The World": {
+            "index": 21,
+            "keywords": [
+                "completion",
+                "integration",
+                "accomplishment",
+                "travel"
+            ]
+        },
+        "The World reversed": {
+            "index": 21,
+            "keywords": [
+                "seeking personal closure",
+                "short-cuts",
+                "delays"
+            ]
+        }
+    },
+    "Minor Arcana - Cups": {
+        "Ace of Cups": {
+            "index": 1,
+            "keywords": [
+                "love",
+                "new relationships",
+                "compassion",
+                "creativity"
+            ]
+        },
+        "Ace of Cups reversed": {
+            "index": 1,
+            "keywords": [
+                "self-love",
+                "intuition",
+                "repressed emotions"
+            ]
+        },
+        "Two of Cups": {
+            "index": 2,
+            "keywords": [
+                "unified love",
+                "partnership",
+                "mutual attraction"
+            ]
+        },
+        "Two of Cups reversed": {
+            "index": 2,
+            "keywords": [
+                "self-love",
+                "break-ups",
+                "disharmony",
+                "distrust"
+            ]
+        },
+        "Three of Cups": {
+            "index": 3,
+            "keywords": [
+                "celebration",
+                "friendship",
+                "creativity",
+                "collaborations"
+            ]
+        },
+        "Three of Cups reversed": {
+            "index": 3,
+            "keywords": [
+                "independence",
+                "alone time",
+                "hardcore partying",
+                "‘three’s a crowd’"
+            ]
+        },
+        "Four of Cups": {
+            "index": 4,
+            "keywords": [
+                "meditation",
+                "contemplation",
+                "apathy",
+                "reevaluation"
+            ]
+        },
+        "Four of Cups reversed": {
+            "index": 4,
+            "keywords": [
+                "retreat",
+                "withdrawal",
+                "checking in for alignment"
+            ]
+        },
+        "Five of Cups": {
+            "index": 5,
+            "keywords": [
+                "regret",
+                "failure",
+                "disappointment",
+                "pessimism"
+            ]
+        },
+        "Five of Cups reversed": {
+            "index": 5,
+            "keywords": [
+                "personal setbacks",
+                "self-forgiveness",
+                "moving on"
+            ]
+        },
+        "Six of Cups": {
+            "index": 6,
+            "keywords": [
+                "revisiting the past",
+                "childhood memories",
+                "innocence",
+                "joy"
+            ]
+        },
+        "Six of Cups reversed": {
+            "index": 6,
+            "keywords": [
+                "living in the past",
+                "forgiveness",
+                "lacking playfulness"
+            ]
+        },
+        "Seven of Cups": {
+            "index": 7,
+            "keywords": [
+                "opportunities",
+                "choices",
+                "wishful thinking",
+                "illusion"
+            ]
+        },
+        "Seven of Cups reversed": {
+            "index": 7,
+            "keywords": [
+                "alignment",
+                "personal values",
+                "overwhelmed by choices"
+            ]
+        },
+        "Eight of Cups": {
+            "index": 8,
+            "keywords": [
+                "disappointment",
+                "abandonment",
+                "withdrawal",
+                "escapism"
+            ]
+        },
+        "Eight of Cups reversed": {
+            "index": 8,
+            "keywords": [
+                "trying one more time",
+                "indecision",
+                "aimless drifting",
+                "walking away"
+            ]
+        },
+        "Nine of Cups": {
+            "index": 9,
+            "keywords": [
+                "contentment",
+                "satisfaction",
+                "gratitude",
+                "wish come true"
+            ]
+        },
+        "Nine of Cups reversed": {
+            "index": 9,
+            "keywords": [
+                "inner happiness",
+                "materialism",
+                "dissatisfaction",
+                "indulgence"
+            ]
+        },
+        "Ten of Cups": {
+            "index": 10,
+            "keywords": [
+                "divine love",
+                "blissful relationships",
+                "harmony",
+                "alignment"
+            ]
+        },
+        "Ten of Cups reversed": {
+            "index": 10,
+            "keywords": [
+                "disconnection",
+                "misaligned values",
+                "struggling relationships"
+            ]
+        },
+        "Page of Cups": {
+            "index": 11,
+            "keywords": [
+                "creative opportunities",
+                "intuitive messages",
+                "curiosity",
+                "possibility"
+            ]
+        },
+        "Page of Cups reversed": {
+            "index": 11,
+            "keywords": [
+                "new ideas",
+                "doubting intuition",
+                "creative blocks",
+                "emotional immaturity"
+            ]
+        },
+        "Knight of Cups": {
+            "index": 12,
+            "keywords": [
+                "creativity",
+                "romance",
+                "charm",
+                "imagination",
+                "beauty"
+            ]
+        },
+        "Knight of Cups reversed": {
+            "index": 12,
+            "keywords": [
+                "overactive imagination",
+                "unrealistic",
+                "jealous",
+                "moody"
+            ]
+        },
+        "Queen of Cups": {
+            "index": 13,
+            "keywords": [
+                "compassionate",
+                "caring",
+                "emotionally stable",
+                "intuitive",
+                "in flow"
+            ]
+        },
+        "Queen of Cups reversed": {
+            "index": 13,
+            "keywords": [
+                "inner feelings",
+                "self-care",
+                "self-love",
+                "co-dependency"
+            ]
+        },
+        "King of Cups": {
+            "index": 14,
+            "keywords": [
+                "emotionally balanced",
+                "compassionate",
+                "diplomatic"
+            ]
+        },
+        "King of Cups reversed": {
+            "index": 14,
+            "keywords": [
+                "self-compassion",
+                "inner feelings",
+                "moodiness",
+                "emotionally manipulative"
+            ]
+        }
+    },
+    "Minor Arcana - Swords": {
+        "Ace of Swords": {
+            "index": 1,
+            "keywords": [
+                "breakthroughs",
+                "new ideas",
+                "mental clarity",
+                "success"
+            ]
+        },
+        "Ace of Swords reversed": {
+            "index": 1,
+            "keywords": [
+                "inner clarity",
+                "re-thinking an idea",
+                "clouded judgement"
+            ]
+        },
+        "Two of Swords": {
+            "index": 2,
+            "keywords": [
+                "difficult decisions",
+                "weighing up options",
+                "an impasse",
+                "§avoidance"
+            ]
+        },
+        "Two of Swords reversed": {
+            "index": 2,
+            "keywords": [
+                "indecision",
+                "confusion",
+                "information overload",
+                "stalemate"
+            ]
+        },
+        "Three of Swords": {
+            "index": 3,
+            "keywords": [
+                "heartbreak",
+                "emotional pain",
+                "sorrow",
+                "grief",
+                "hurt"
+            ]
+        },
+        "Three of Swords reversed": {
+            "index": 3,
+            "keywords": [
+                "negative self-talk",
+                "releasing pain",
+                "optimism",
+                "forgiveness"
+            ]
+        },
+        "Four of Swords": {
+            "index": 4,
+            "keywords": [
+                "rest",
+                "relaxation",
+                "meditation",
+                "contemplation",
+                "recuperation"
+            ]
+        },
+        "Four of Swords reversed": {
+            "index": 4,
+            "keywords": [
+                "exhaustion",
+                "burn-out",
+                "deep contemplation",
+                "stagnation"
+            ]
+        },
+        "Five of Swords": {
+            "index": 5,
+            "keywords": [
+                "conflict",
+                "disagreements",
+                "competition",
+                "defeat",
+                "winning at all costs"
+            ]
+        },
+        "Five of Swords reversed": {
+            "index": 5,
+            "keywords": [
+                "reconciliation",
+                "making amends",
+                "past resentment"
+            ]
+        },
+        "Six of Swords": {
+            "index": 6,
+            "keywords": [
+                "transition",
+                "change",
+                "rite of passage",
+                "releasing baggage"
+            ]
+        },
+        "Six of Swords reversed": {
+            "index": 6,
+            "keywords": [
+                "personal transition",
+                "resistance to change",
+                "unfinished business"
+            ]
+        },
+        "Seven of Swords": {
+            "index": 7,
+            "keywords": [
+                "betrayal",
+                "deception",
+                "getting away with something",
+                "acting strategically"
+            ]
+        },
+        "Seven of Swords reversed": {
+            "index": 7,
+            "keywords": [
+                "imposter syndrome",
+                "self-deceit",
+                "keeping secrets"
+            ]
+        },
+        "Eight of Swords": {
+            "index": 8,
+            "keywords": [
+                "negative thoughts",
+                "self-imposed restriction",
+                "imprisonment",
+                "victim mentality"
+            ]
+        },
+        "Eight of Swords reversed": {
+            "index": 8,
+            "keywords": [
+                "self-limiting beliefs",
+                "inner critic",
+                "releasing negative thoughts",
+                "open to new perspectives"
+            ]
+        },
+        "Nine of Swords": {
+            "index": 9,
+            "keywords": [
+                "anxiety",
+                "worry",
+                "fear",
+                "depression",
+                "nightmares"
+            ]
+        },
+        "Nine of Swords reversed": {
+            "index": 9,
+            "keywords": [
+                "inner turmoil",
+                "deep-seated fears",
+                "secrets",
+                "releasing worry"
+            ]
+        },
+        "Ten of Swords": {
+            "index": 10,
+            "keywords": [
+                "painful endings",
+                "deep wounds",
+                "betrayal",
+                "loss",
+                "crisis"
+            ]
+        },
+        "Ten of Swords reversed": {
+            "index": 10,
+            "keywords": [
+                "recovery",
+                "regeneration",
+                "resisting an inevitable end"
+            ]
+        },
+        "Page of Swords": {
+            "index": 11,
+            "keywords": [
+                "new ideas",
+                "curiosity",
+                "thirst for knowledge",
+                "new ways of communicating"
+            ]
+        },
+        "Page of Swords reversed": {
+            "index": 11,
+            "keywords": [
+                "self-expression",
+                "all talk and no action",
+                "haphazard action",
+                "haste"
+            ]
+        },
+        "Knight of Swords": {
+            "index": 12,
+            "keywords": [
+                "ambitious",
+                "action-oriented",
+                "driven to succeed",
+                "fast-thinking"
+            ]
+        },
+        "Knight of Swords reversed": {
+            "index": 12,
+            "keywords": [
+                "restless",
+                "unfocused",
+                "impulsive",
+                "burn-out"
+            ]
+        },
+        "Queen of Swords": {
+            "index": 13,
+            "keywords": [
+                "independent",
+                "unbiased judgement",
+                "clear boundaries",
+                "direct communication"
+            ]
+        },
+        "Queen of Swords reversed": {
+            "index": 13,
+            "keywords": [
+                "overly-emotional",
+                "easily influenced",
+                "bitchy",
+                "cold-hearted"
+            ]
+        },
+        "King of Swords": {
+            "index": 14,
+            "keywords": [
+                "mental clarity",
+                "intellectual power",
+                "authority",
+                "truth"
+            ]
+        },
+        "King of Swords reversed": {
+            "index": 14,
+            "keywords": [
+                "quiet power",
+                "inner truth",
+                "misuse of power",
+                "manipulation"
+            ]
+        }
+    },
+    "Minor Arcana - Pentacles": {
+        "Ace of Pentacles": {
+            "index": 1,
+            "keywords": [
+                "a new financial or career opportunity",
+                "manifestation",
+                "abundance"
+            ]
+        },
+        "Ace of Pentacles reversed": {
+            "index": 1,
+            "keywords": [
+                "lost opportunity",
+                "lack of planning and foresight"
+            ]
+        },
+        "Two of Pentacles": {
+            "index": 2,
+            "keywords": [
+                "multiple priorities",
+                "time management",
+                "prioritisation",
+                "adaptability"
+            ]
+        },
+        "Two of Pentacles reversed": {
+            "index": 2,
+            "keywords": [
+                "over-committed",
+                "disorganisation",
+                "reprioritisation"
+            ]
+        },
+        "Three of Pentacles": {
+            "index": 3,
+            "keywords": [
+                "teamwork",
+                "collaboration",
+                "learning",
+                "implementation"
+            ]
+        },
+        "Three of Pentacles reversed": {
+            "index": 3,
+            "keywords": [
+                "disharmony",
+                "misalignment",
+                "working alone"
+            ]
+        },
+        "Four of Pentacles": {
+            "index": 4,
+            "keywords": [
+                "saving money",
+                "security",
+                "conservatism",
+                "scarcity",
+                "control"
+            ]
+        },
+        "Four of Pentacles reversed": {
+            "index": 4,
+            "keywords": [
+                "over-spending",
+                "greed",
+                "self-protection"
+            ]
+        },
+        "Five of Pentacles": {
+            "index": 5,
+            "keywords": [
+                "financial loss",
+                "poverty",
+                "lack mindset",
+                "isolation",
+                "worry"
+            ]
+        },
+        "Five of Pentacles reversed": {
+            "index": 5,
+            "keywords": [
+                "recovery from financial loss",
+                "spiritual poverty"
+            ]
+        },
+        "Six of Pentacles": {
+            "index": 6,
+            "keywords": [
+                "giving",
+                "receiving",
+                "sharing wealth",
+                "generosity",
+                "charity"
+            ]
+        },
+        "Six of Pentacles reversed": {
+            "index": 6,
+            "keywords": [
+                "self-care",
+                "unpaid debts",
+                "one-sided charity"
+            ]
+        },
+        "Seven of Pentacles": {
+            "index": 7,
+            "keywords": [
+                "long-term view",
+                "sustainable results",
+                "perseverance",
+                "investment"
+            ]
+        },
+        "Seven of Pentacles reversed": {
+            "index": 7,
+            "keywords": [
+                "lack of long-term vision",
+                "limited success or reward"
+            ]
+        },
+        "Eight of Pentacles": {
+            "index": 8,
+            "keywords": [
+                "apprenticeship",
+                "repetitive tasks",
+                "mastery",
+                "skill development"
+            ]
+        },
+        "Eight of Pentacles reversed": {
+            "index": 8,
+            "keywords": [
+                "self-development",
+                "perfectionism",
+                "misdirected activity"
+            ]
+        },
+        "Nine of Pentacles": {
+            "index": 9,
+            "keywords": [
+                "abundance",
+                "luxury",
+                "self-sufficiency",
+                "financial independence"
+            ]
+        },
+        "Nine of Pentacles reversed": {
+            "index": 9,
+            "keywords": [
+                "self-worth",
+                "over-investment in work",
+                "hustling"
+            ]
+        },
+        "Ten of Pentacles": {
+            "index": 10,
+            "keywords": [
+                "wealth",
+                "financial security",
+                "family",
+                "long-term success",
+                "contribution"
+            ]
+        },
+        "Ten of Pentacles reversed": {
+            "index": 10,
+            "keywords": [
+                "the dark side of wealth",
+                "financial failure or loss"
+            ]
+        },
+        "Page of Pentacles": {
+            "index": 11,
+            "keywords": [
+                "manifestation",
+                "financial opportunity",
+                "skill development"
+            ]
+        },
+        "Page of Pentacles reversed": {
+            "index": 11,
+            "keywords": [
+                "lack of progress",
+                "procrastination",
+                "learn from failure"
+            ]
+        },
+        "Knight of Pentacles": {
+            "index": 12,
+            "keywords": [
+                "hard work",
+                "productivity",
+                "routine",
+                "conservatism"
+            ]
+        },
+        "Knight of Pentacles reversed": {
+            "index": 12,
+            "keywords": [
+                "self-discipline",
+                "boredom",
+                "feeling ‘stuck’",
+                "perfectionism"
+            ]
+        },
+        "Queen of Pentacles": {
+            "index": 13,
+            "keywords": [
+                "nurturing",
+                "practical",
+                "providing financially",
+                "a working parent"
+            ]
+        },
+        "Queen of Pentacles reversed": {
+            "index": 13,
+            "keywords": [
+                "financial independence",
+                "self-care",
+                "work-home conflict"
+            ]
+        },
+        "King of Pentacles": {
+            "index": 14,
+            "keywords": [
+                "wealth",
+                "business",
+                "leadership",
+                "security",
+                "discipline",
+                "abundance"
+            ]
+        },
+        "King of Pentacles reversed": {
+            "index": 14,
+            "keywords": [
+                "financially inept",
+                "obsessed with wealth and status",
+                "stubborn"
+            ]
+        }
+    },
+    "Minor Arcana - Wands": {
+        "Ace of Wands": {
+            "index": 1,
+            "keywords": [
+                "inspiration",
+                "new opportunities",
+                "growth",
+                "potential"
+            ]
+        },
+        "Ace of Wands reversed": {
+            "index": 1,
+            "keywords": [
+                "an emerging idea",
+                "lack of direction",
+                "distractions",
+                "delays"
+            ]
+        },
+        "Two of Wands": {
+            "index": 2,
+            "keywords": [
+                "future planning",
+                "progress",
+                "decisions",
+                "discovery"
+            ]
+        },
+        "Two of Wands reversed": {
+            "index": 2,
+            "keywords": [
+                "personal goals",
+                "inner alignment",
+                "fear of unknown",
+                "lack of planning"
+            ]
+        },
+        "Three of Wands": {
+            "index": 3,
+            "keywords": [
+                "progress",
+                "expansion",
+                "foresight",
+                "overseas opportunities"
+            ]
+        },
+        "Three of Wands reversed": {
+            "index": 3,
+            "keywords": [
+                "playing small",
+                "lack of foresight",
+                "unexpected delays"
+            ]
+        },
+        "Four of Wands": {
+            "index": 4,
+            "keywords": [
+                "celebration",
+                "joy",
+                "harmony",
+                "relaxation",
+                "homecoming"
+            ]
+        },
+        "Four of Wands reversed": {
+            "index": 4,
+            "keywords": [
+                "personal celebration",
+                "inner harmony",
+                "conflict with others",
+                "transition"
+            ]
+        },
+        "Five of Wands": {
+            "index": 5,
+            "keywords": [
+                "conflict",
+                "disagreements",
+                "competition",
+                "tension",
+                "diversity"
+            ]
+        },
+        "Five of Wands reversed": {
+            "index": 5,
+            "keywords": [
+                "inner conflict",
+                "conflict avoidance",
+                "tension release"
+            ]
+        },
+        "Six of Wands": {
+            "index": 6,
+            "keywords": [
+                "success",
+                "public recognition",
+                "progress",
+                "self-confidence"
+            ]
+        },
+        "Six of Wands reversed": {
+            "index": 6,
+            "keywords": [
+                "private achievement",
+                "personal definition of success",
+                "fall from grace",
+                "egotism"
+            ]
+        },
+        "Seven of Wands": {
+            "index": 7,
+            "keywords": [
+                "challenge",
+                "competition",
+                "protection",
+                "perseverance"
+            ]
+        },
+        "Seven of Wands reversed": {
+            "index": 7,
+            "keywords": [
+                "exhaustion",
+                "giving up",
+                "overwhelmed"
+            ]
+        },
+        "Eight of Wands": {
+            "index": 8,
+            "keywords": [
+                "movement",
+                "fast paced change",
+                "action",
+                "alignment",
+                "air travel"
+            ]
+        },
+        "Eight of Wands reversed": {
+            "index": 8,
+            "keywords": [
+                "delays",
+                "frustration",
+                "resisting change",
+                "internal alignment"
+            ]
+        },
+        "Nine of Wands": {
+            "index": 9,
+            "keywords": [
+                "resilience",
+                "courage",
+                "persistence",
+                "test of faith",
+                "boundaries"
+            ]
+        },
+        "Nine of Wands reversed": {
+            "index": 9,
+            "keywords": [
+                "inner resources",
+                "struggle",
+                "overwhelm",
+                "defensive",
+                "paranoia"
+            ]
+        },
+        "Ten of Wands": {
+            "index": 10,
+            "keywords": [
+                "burden",
+                "extra responsibility",
+                "hard work",
+                "completion"
+            ]
+        },
+        "Ten of Wands reversed": {
+            "index": 10,
+            "keywords": [
+                "doing it all",
+                "carrying the burden",
+                "delegation",
+                "release"
+            ]
+        },
+        "Page of Wands": {
+            "index": 11,
+            "keywords": [
+                "inspiration",
+                "ideas",
+                "discovery",
+                "limitless potential",
+                "free spirit"
+            ]
+        },
+        "Page of Wands reversed": {
+            "index": 11,
+            "keywords": [
+                "newly-formed ideas",
+                "redirecting energy",
+                "self-limiting beliefs",
+                "a spiritual path"
+            ]
+        },
+        "Knight of Wands": {
+            "index": 12,
+            "keywords": [
+                "energy",
+                "passion",
+                "inspired action",
+                "adventure",
+                "impulsiveness"
+            ]
+        },
+        "Knight of Wands reversed": {
+            "index": 12,
+            "keywords": [
+                "passion project",
+                "haste",
+                "scattered energy",
+                "delays",
+                "frustration"
+            ]
+        },
+        "Queen of Wands": {
+            "index": 13,
+            "keywords": [
+                "courage",
+                "confidence",
+                "independence",
+                "social butterfly",
+                "determination"
+            ]
+        },
+        "Queen of Wands reversed": {
+            "index": 13,
+            "keywords": [
+                "self-respect",
+                "self-confidence",
+                "introverted",
+                "re-establish sense of self"
+            ]
+        },
+        "King of Wands": {
+            "index": 14,
+            "keywords": [
+                "natural-born leader",
+                "vision",
+                "entrepreneur",
+                "honour"
+            ]
+        },
+        "King of Wands reversed": {
+            "index": 14,
+            "keywords": [
+                "impulsiveness",
+                "haste",
+                "ruthless",
+                "high expectations"
+            ]
+        }
+    }
+}
