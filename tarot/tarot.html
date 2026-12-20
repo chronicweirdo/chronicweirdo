@@ -27,6 +27,7 @@
     function updateDatalist() {
         let reversedCheckbox = document.getElementById("reversedCheckbox")
         let useReverseCards = reversedCheckbox.checked
+        localStorage.setItem("reversed", useReverseCards == true)
         //cards.map(suite => )
         //let options = cards.map(card => card.name)
         let options = Object.entries(allCardData)
@@ -228,6 +229,7 @@
     function updateSpreadVisibility() {
         let spreadsDropdown = document.getElementById("currentSpread")
         let currentSpread = spreadsDropdown.value
+        localStorage.setItem("spread", currentSpread)
         let spreadDivs = document.getElementsByClassName("spread")
         for (let spread of Array.from(spreadDivs)) {
             let name = getSpreadName(spread)
@@ -239,7 +241,28 @@
         }
     }
 
+    function restoreSelectedSpread() {
+        let currentSpread = localStorage.getItem("spread")
+        if (currentSpread != null) {
+            let spreadsDropdown = document.getElementById("currentSpread")
+            spreadsDropdown.value = currentSpread
+        }
+    }
+
+    function restoreReversedSelection() {
+        let useReversed = localStorage.getItem("reversed")
+        if (useReversed != null) {
+            let reversedCheckbox = document.getElementById("reversedCheckbox")
+            if (useReversed == 'true') {
+                reversedCheckbox.checked = true
+            } else {
+                reversedCheckbox.checked = false
+            }
+        }
+    }
+
     window.addEventListener('load', function () {
+        restoreReversedSelection()
         loadCards()
             .then(cards => {
                 allCardData = cards
@@ -249,6 +272,7 @@
             .catch(console.error);
         applyActions()
         populateSpreadDropdown()
+        restoreSelectedSpread()
         updateSpreadVisibility()
     })
 
