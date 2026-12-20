@@ -124,13 +124,31 @@
         okButton.disabled = false
     }
 
+    function suiteStringToSimpleName(suiteString) {
+        switch (suiteString) {
+            case "Major Arcana":
+                return "major"
+            case "Minor Arcana - Cups":
+                return "cups"
+            case "Minor Arcana - Swords":
+                return "swords"
+            case "Minor Arcana - Pentacles":
+                return "pentacles"
+            case "Minor Arcana - Wands":
+                return "wands"
+            default:
+                return null
+        }
+    }
+
     function getCardData(cardName) {
         for (let [suite, cards] of Object.entries(allCardData)) {
             for (let [name, cardData] of Object.entries(cards)) {
                 if (name == cardName) {
                     return {
                         "name": name,
-                        "keywords": cardData.keywords
+                        "keywords": cardData.keywords,
+                        "suite": suiteStringToSimpleName(suite)
                     }
                 }
             }
@@ -157,6 +175,15 @@
         if (cardData != null) {
             cardNameElement.innerHTML = cardData.name
             cardKeywordsElement.innerHTML = cardData.keywords.join(", ")
+            if (cardData.suite != null) {
+                cardElement.classList = "card " + cardData.suite
+            } else {
+                cardElement.classList = 'card'
+            }
+        } else {
+            cardNameElement.innerHTML = ""
+            cardKeywordsElement.innerHTML = ""
+            cardElement.classList = 'card'
         }
         // remove events
         let search = getSearchInput()
@@ -167,13 +194,7 @@
         getSearchModal().style.visibility = "hidden"
     }
 
-    loadCards()
-    .then(cards => {
-        allCardData = cards
-        console.log(cards)
-        updateDatalist()
-    })
-      .catch(console.error);
+    
     
     function applyActions() {
         let cards = document.getElementsByClassName("card")
@@ -219,6 +240,13 @@
     }
 
     window.addEventListener('load', function () {
+        loadCards()
+            .then(cards => {
+                allCardData = cards
+                console.log(cards)
+                updateDatalist()
+            })
+            .catch(console.error);
         applyActions()
         populateSpreadDropdown()
         updateSpreadVisibility()
@@ -226,24 +254,69 @@
 
 </script>
 <style>
+    :root {
+        --foreground-color: #000000;
+        --background-color: #ffffff;
+        --border-color: black;
+        --major: rgb(218, 100, 218);
+        --cups: rgb(127, 183, 255);
+        --swords: rgb(255, 255, 101);
+        --wands: rgb(253, 69, 69);
+        --pentacles: rgb(115, 220, 115);
+    }
+    @media (prefers-color-scheme: light) {
+        :root {
+            --foreground-color: #000000;
+            --background-color: #ffffff;
+            --border-color: #000000;
+            --major: rgb(218, 100, 218);
+            --cups: rgb(127, 183, 255);
+            --swords: rgb(255, 255, 101);
+            --wands: rgb(253, 69, 69);
+            --pentacles: rgb(115, 220, 115);
+        }
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --foreground-color: #ffffff;
+            --background-color: #000000;
+            --border-color: #8c8c8c;
+            --major: rgb(136, 21, 136);
+            --cups: rgb(9, 82, 177);
+            --swords: rgb(166, 166, 34);
+            --wands: rgb(182, 36, 36);
+            --pentacles: rgb(80, 153, 80);
+        }
+    }
     body {
         font-size: 1em;
+        background-color: var(--background-color, #ffffff);
+        color: var(--foreground-color, #000000);
     }
     .card {
-        /*margin: 1em;*/
         padding: .5em;
-        /*width: 15vw;*/
         width: 120px;
-        /*height: 20vw;*/
-        /*height: 20vh;*/
         height: 200px;
-        border: 1px solid black;
-        /*border-radius: 3vw;*/
+        border: 1px solid var(--border-color, #000000);
         border-radius: 20px;
-        /*rotate: 30deg;*/
         display: inline-block;
-        /*font-size: 1.5vw;*/
         overflow: hidden;
+        background-color: var(--background-color, #ffffff);
+    }
+    .card.major {
+        background-color: var(--major, rgb(218, 100, 218));
+    }
+    .card.cups {
+        background-color: var(--cups, rgb(127, 183, 255));
+    }
+    .card.pentacles {
+        background-color: var(--pentacles, rgb(115, 220, 115));
+    }
+    .card.wands {
+        background-color: var(--wands, rgb(253, 69, 69));
+    }
+    .card.swords {
+        background-color: var(--swords, rgb(255, 255, 101));
     }
     .card h1, .card p {
         margin: .2em 0;
@@ -299,7 +372,7 @@
             <button disabled="true" class="search-button">OK</button>
         </div>
     </div>
-    <p>
+    <p style="display: flex; flex-direction: row; gap: 1em;">
         <label class="switch">
             <input id="reversedCheckbox" type="checkbox" onchange="updateDatalist()">
             <span class="slider"></span>
